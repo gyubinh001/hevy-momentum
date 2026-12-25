@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Momentum</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M12 44 L24 30 L34 36 L52 16"/></svg>
+    <span class="brand-name">Momentum</span>
+    <span class="brand-sub">a read-only Hevy companion</span>
+  </a>
+  <div class="account"><a href="/">← Back to Momentum</a></div>
+</header>
+<main>
+  <p class="eyebrow">Privacy</p>
+  <h1>Privacy policy</h1>
+  <p class="lede">Momentum is a read-only companion for Hevy. This page explains exactly what it reads, where it goes, and what it keeps.</p>
+
+  <div class="two-col" style="grid-template-columns:1fr">
+    <div class="panel">
+      <h3>What Momentum reads</h3>
+      <ul class="plain">
+        <li>Workouts (<code>GET /v1/workouts</code>): exercises, sets, weights, reps, set types, RPE, timestamps.</li>
+        <li>Exercise templates (<code>GET /v1/exercise_templates</code>): exercise names and primary muscle groups.</li>
+        <li>Profile (<code>GET /v1/user/info</code>): username, display name and weight unit.</li>
+        <li>The OAuth token response: access token, refresh token, user id, username, profile picture URL.</li>
+      </ul>
+      <p class="muted" style="font-size:13px">Momentum asks for the <code>read-workout</code>, <code>read-routine</code>, <code>read-exercise</code> and <code>read-profile</code> scopes only. It cannot create, edit or delete anything in your Hevy account.</p>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h3>Where it goes</h3>
+      <ul class="plain">
+        <li>Workouts are fetched from the Hevy API by Momentum's serverless function, analysed in memory, and returned to your browser to be displayed. They are not written to any database, log or file.</li>
+        <li>Your OAuth tokens are kept only in a signed, HttpOnly cookie in your browser (<code>mm_session</code>, 30 days, SameSite=Lax, Secure). They are never stored on a server.</li>
+        <li>No analytics, no trackers, no advertising, no third-party scripts.</li>
+        <li>Hevy user data is <strong>not</strong> used to train any AI model. Momentum has no AI model — the analysis is deterministic arithmetic (Epley 1RM, rolling means, PR counting).</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h3>Who processes it</h3>
+      <ul class="plain">
+        <li><strong>Hevy</strong> (Hevy Studios, S.L.) — the API and OAuth provider, under the Hevy API Developer Terms.</li>
+        <li><strong>Vercel</strong> — static hosting and serverless functions (processes requests to deliver the page and API).</li>
+      </ul>
+      <p class="muted" style="font-size:13px">No other party receives your data.</p>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <h3>Your controls</h3>
+      <ul class="plain">
+        <li><strong>Disconnect</strong> on the Momentum page clears the session cookie.</li>
+        <li>Revoke access in Hevy → Settings → Apps and AI plugins. Revocation immediately ends Momentum's access.</li>
+        <li>Questions or deletion requests: <a href="mailto:gyubinh001@gmail.com">gyubinh001@gmail.com</a>.</li>
+      </ul>
+      <p class="muted" style="font-size:13px">Last updated: 2026-12-25. Momentum is an independent project, not affiliated with or endorsed by Hevy.</p>
+    </div>
+  </div>
+  <p class="fineprint">Momentum is a training reflection tool, not medical advice.</p>
+</main>
+</body>
+</html>
