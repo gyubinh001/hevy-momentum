@@ -1,0 +1,10 @@
+{
+  "name": "hevy-momentum",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Momentum — the honest progress report for your Hevy lifts (Hevy Labs entry)",
+  "scripts": {
+    "test": "node --test tests/analyze.test.mjs"
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momentum — the honest progress report for your Hevy lifts</title>
+<meta name="description" content="Momentum reads your Hevy workout history and tells you which lifts are actually moving — and which have been stuck for weeks, with one clear next move.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M12 44 L24 30 L34 36 L52 16' stroke='%23c6ff3d' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M12 44 L24 30 L34 36 L52 16"/></svg>
+    <span class="brand-name">Momentum</span>
+    <span class="brand-sub">a read-only Hevy companion</span>
+  </a>
+  <div id="account" class="account"></div>
+</header>
+
+<main>
+  <!-- ───────────── Landing ───────────── -->
+  <section id="landing" class="landing">
+    <p class="eyebrow">Hevy Labs · first edition</p>
+    <h1>Your log says what you lifted.<br><span class="hl">Momentum says what’s actually moving.</span></h1>
+    <p class="lede">
+      Momentum reads your Hevy history and gives every lift a status — climbing, stalled or slipping —
+      then tells you <strong>one concrete thing to do next session</strong>. No streaks, no scores to chase,
+      no “AI coach” guessing: just the arithmetic of your own sets, with its limits written down.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/api/login">Connect Hevy (read-only)</a>
+      <button class="btn btn-ghost" id="demo-btn" type="button">Preview with demo data</button>
+    </div>
+
+    <ul class="trust-row">
+      <li>Reads only: workouts, routines, exercise names, profile</li>
+      <li>Cannot edit or log anything in Hevy</li>
+      <li>No account, no database, no tracking</li>
+    </ul>
+
+    <div class="how-grid">
+      <article class="how-card">
+        <span class="step">1</span>
+        <h3>Estimated 1RM per session</h3>
+        <p>Epley: weight × (1 + reps ÷ 30), from your best working set. Warm-ups and bodyweight sets are skipped.</p>
+      </article>
+      <article class="how-card">
+        <span class="step">2</span>
+        <h3>4-week trend, and PR staleness</h3>
+        <p>Your last 28 days of e1RM is compared with the 28 before it. Separately, Momentum counts how many sessions have passed since your last new best.</p>
+      </article>
+      <article class="how-card">
+        <span class="step">3</span>
+        <h3>One next move per lift</h3>
+        <p>A stalled lift gets a deload number. A climbing lift gets the next weight. Each one says what it doesn’t know — sleep, illness, a planned deload.</p>
+      </article>
+    </div>
+
+    <p class="fineprint">Independent project built on the Hevy API. Not affiliated with, sponsored by or endorsed by Hevy. Read-only OAuth scopes only.</p>
+  </section>
+
+  <!-- ───────────── Dashboard ───────────── -->
+  <section id="dashboard" class="dashboard" hidden>
+    <div class="dash-head">
+      <div>
+        <p class="eyebrow" id="dash-eyebrow">Momentum board</p>
+        <h2 id="dash-title">Your lifts, honestly</h2>
+        <p class="muted" id="dash-sub"></p>
+      </div>
+      <div class="dash-actions">
+        <button class="btn btn-ghost btn-sm" id="copy-btn" type="button">Copy report</button>
+      </div>
+    </div>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <div id="empty" class="empty" hidden>
+      <h3>No workouts yet</h3>
+      <p>Log a workout in Hevy (or finish one), then reload this page. Momentum needs at least three sessions of an exercise before it calls a trend.</p>
+    </div>
+
+    <div id="content" hidden>
+      <div class="tiles" id="tiles"></div>
+
+      <h3 class="section-title">Momentum board</h3>
+      <p class="section-sub">Every lift you’ve logged at least once — sorted by how often you train it.</p>
+      <div class="board" id="board"></div>
+
+      <h3 class="section-title">Next moves</h3>
+      <p class="section-sub">The most actionable five. One per lift, numbers straight from your log.</p>
+      <div class="moves" id="moves"></div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>What Momentum can’t know</h3>
+          <ul id="honesty"></ul>
+        </div>
+        <div class="panel">
+          <h3>How the numbers are made</h3>
+          <ul class="plain">
+            <li><strong>e1RM</strong> = weight × (1 + reps ÷ 30) — Epley, reps capped at 12.</li>
+            <li><strong>Session e1RM</strong> = the best working set of that exercise in that workout.</li>
+            <li><strong>Δ 4 weeks</strong> = mean session e1RM of the last 28 days vs the 28 days before it.</li>
+            <li><strong>PR</strong> = a session e1RM more than 0.5% above your previous best.</li>
+            <li><strong>Slipping</strong> = 4-week e1RM down 3% or more.</li>
+            <li><strong>Stalled</strong> = no PR in 4+ sessions spanning 21+ days.</li>
+            <li><strong>Climbing</strong> = 4-week e1RM up 2% or more, or a PR in the last 14 days.</li>
+            <li><strong>Steady</strong> = none of the above, with 3+ sessions. Fewer than 3 sessions is <strong>Tracking</strong>.</li>
+            <li>Checked in this order: Slipping → Stalled → Climbing → Steady.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="fineprint">Momentum is a training reflection tool, not medical advice. Independent project built on the Hevy API — not affiliated with or endorsed by Hevy.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>Momentum · built for Hevy Labs</span>
+  <span id="footer-note"></span>
+</footer>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

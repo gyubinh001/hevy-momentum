@@ -1,0 +1,104 @@
+
+> hevy-momentum@1.0.0 test
+> node --test tests/analyze.test.mjs
+
+TAP version 13
+# Subtest: epley1RM computes and caps reps
+ok 1 - epley1RM computes and caps reps
+  ---
+  duration_ms: 1.18982
+  type: 'test'
+  ...
+# Subtest: roundTo snaps to 2.5 kg plates
+ok 2 - roundTo snaps to 2.5 kg plates
+  ---
+  duration_ms: 0.31285
+  type: 'test'
+  ...
+# Subtest: empty account does not throw
+ok 3 - empty account does not throw
+  ---
+  duration_ms: 1.06852
+  type: 'test'
+  ...
+# Subtest: warm-up sets and bodyweight (0 kg) sets are ignored
+ok 4 - warm-up sets and bodyweight (0 kg) sets are ignored
+  ---
+  duration_ms: 1.13177
+  type: 'test'
+  ...
+# Subtest: demo dataset: one lift per template (no phantom exercise from bodyweight sets)
+ok 5 - demo dataset: one lift per template (no phantom exercise from bodyweight sets)
+  ---
+  duration_ms: 4.29833
+  type: 'test'
+  ...
+# Subtest: demo dataset: statuses match the story (bench stalled, deadlift slipping, squat climbing)
+ok 6 - demo dataset: statuses match the story (bench stalled, deadlift slipping, squat climbing)
+  ---
+  duration_ms: 0.87533
+  type: 'test'
+  ...
+# Subtest: demo dataset: stalled lift gets a deload number (10% rounded to 2.5 kg)
+ok 7 - demo dataset: stalled lift gets a deload number (10% rounded to 2.5 kg)
+  ---
+  duration_ms: 0.80477
+  type: 'test'
+  ...
+# Subtest: demo dataset: climbing lift gets a next weight with the right increment (upper 2.5 / lower 5)
+ok 8 - demo dataset: climbing lift gets a next weight with the right increment (upper 2.5 / lower 5)
+  ---
+  duration_ms: 2.14247
+  type: 'test'
+  ...
+# Subtest: demo dataset: summary numbers are non-trivial and top mover is the Lat Pulldown
+ok 9 - demo dataset: summary numbers are non-trivial and top mover is the Lat Pulldown
+  ---
+  duration_ms: 0.77355
+  type: 'test'
+  ...
+# Subtest: a single session is "tracking", not a trend
+ok 10 - a single session is "tracking", not a trend
+  ---
+  duration_ms: 0.63211
+  type: 'test'
+  ...
+# Subtest: flat series 10 days apart with old PR is steady
+ok 11 - flat series 10 days apart with old PR is steady
+  ---
+  duration_ms: 0.35862
+  type: 'test'
+  ...
+# Subtest: a 3%+ drop in the 4-week mean is slipping
+ok 12 - a 3%+ drop in the 4-week mean is slipping
+  ---
+  duration_ms: 0.20536
+  type: 'test'
+  ...
+# Subtest: RPE detection sets the honesty wording
+ok 13 - RPE detection sets the honesty wording
+  ---
+  duration_ms: 0.7454
+  type: 'test'
+  ...
+# Subtest: templates supply muscle groups for the increment rule
+ok 14 - templates supply muscle groups for the increment rule
+  ---
+  duration_ms: 0.26407
+  type: 'test'
+  ...
+# Subtest: format helpers
+ok 15 - format helpers
+  ---
+  duration_ms: 0.12135
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129.828802
