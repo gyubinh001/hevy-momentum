@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Momentum Coach — AI Build Challenge 2027 idea deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e8eef5; background: #0b0f14; }
+  .slide { width: 1280px; height: 720px; padding: 54px 66px; position: relative; overflow: hidden;
+    page-break-after: always; break-after: page;
+    background: radial-gradient(900px 480px at 88% -10%, #1d2e1a 0%, transparent 62%), #0b0f14; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { color: #c6ff3d; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; margin: 0 0 10px; }
+  h1 { font-size: 58px; line-height: 1.05; margin: 0 0 16px; letter-spacing: -1.4px; }
+  h2 { font-size: 40px; line-height: 1.12; margin: 0 0 18px; letter-spacing: -.8px; }
+  h3 { font-size: 20px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  .lede { font-size: 22px; color: #c3cedb; line-height: 1.45; }
+  .big { color: #c6ff3d; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: #141a22; border: 1px solid #263041; border-radius: 16px; padding: 18px 20px; }
+  .card p, .card li { font-size: 17px; color: #c3cedb; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin-bottom: 5px; }
+  .num { font-size: 34px; font-weight: 800; color: #c6ff3d; letter-spacing: -1px; line-height: 1; }
+  .small { font-size: 14px; color: #8b98a9; }
+  .foot { position: absolute; bottom: 22px; left: 66px; right: 66px; display: flex; justify-content: space-between; font-size: 12px; color: #5c6a7d; }
+  code { background: #1a2230; padding: 2px 7px; border-radius: 6px; font-size: 14px; color: #c6ff3d; }
+  .flow { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #c3cedb; flex-wrap: wrap; }
+  .flow span.step { background: #1a2230; border: 1px solid #263041; border-radius: 9px; padding: 7px 10px; }
+  .tagline { font-size: 28px; color: #c3cedb; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Problem -->
+<section class="slide">
+  <p class="kicker">Slide 1 · The problem and who has it</p>
+  <h2>Lifters log every set — and still can’t tell <span class="big">whether they’re progressing.</span></h2>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><div class="num">19M+</div><h3 style="margin-top:8px">Hevy athletes</h3><p>Log sets, reps and weights every week (Hevy’s own community figure).</p></div>
+    <div class="card"><div class="num">3+</div><h3 style="margin-top:8px">sessions / week</h3><p>The people who care: intermediate lifters on a program, tracking every session.</p></div>
+    <div class="card"><div class="num">?</div><h3 style="margin-top:8px">“Is this working?”</h3><p>Plateaus stay invisible for weeks. Generic AI chat coaches answer without ever <i>reading the log</i>.</p></div>
+  </div>
+  <p class="lede" style="margin-top:22px; font-size:20px"><b>Who has it:</b> lifters who already log in Hevy (and the coaches who read their logs) — they have the data, but no honest, fast answer about what to change on the next session.</p>
+  <div class="foot"><span>Momentum Coach · AI Build Challenge 2027 · Team Momentum</span><span>1 / 6</span></div>
+</section>
+
+<!-- 2 · AI solution -->
+<section class="slide">
+  <p class="kicker">Slide 2 · Your AI solution</p>
+  <h2>Momentum Coach — an agent that turns your Hevy log into <span class="big">this week’s plan.</span></h2>
+  <div class="grid2" style="margin-top:8px">
+    <div class="card">
+      <h3>What it does</h3>
+      <ul>
+        <li>Connects to Hevy (read-only OAuth) and reads your recent workouts.</li>
+        <li>Computes the hard numbers first: e1RM trend, sessions since last PR, volume.</li>
+        <li>Returns a <b>weekly plan of at most 3 actions</b> — push, hold, deload — each with the number and the reason.</li>
+        <li>Answers follow-ups: “why?”, “what if I can train 2 days?”, “swap bench for dumbbells?”</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why it is different</h3>
+      <ul>
+        <li><b>Numbers are computed in code, not by the model.</b> The LLM only chooses which tool to call and how to phrase the decision.</li>
+        <li>The agent must quote tool output; it cannot invent a weight.</li>
+        <li>Says what it doesn’t know (sleep, illness, a planned deload). Not medical advice.</li>
+        <li>Small and safe: read-only, no changes to your account without an explicit yes.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lede" style="margin-top:16px; font-size:18px">We already shipped the deterministic engine before the hackathon: <b class="big">hevy-momentum.vercel.app</b> (live, 15/15 tests). Round 2 adds the conversational coach on top of it.</p>
+  <div class="foot"><span>Momentum Coach · AI Build Challenge 2027 · Team Momentum</span><span>2 / 6</span></div>
+</section>
+
+<!-- 3 · How AI is used -->
+<section class="slide">
+  <p class="kicker">Slide 3 · How AI is used (models, data, agents, tools)</p>
+  <h2 style="margin-bottom:12px">Tool-calling agent over a <span class="big">deterministic metrics layer</span></h2>
+  <div class="grid3">
+    <div class="card"><h3>Models</h3><p><b>Gemini (Google AI Studio)</b> Flash — free tier key; optional swap to any OpenAI-compatible model. Temperature 0.2, JSON tool calls. Fallback: no-LLM template if the model fails.</p></div>
+    <div class="card"><h3>Data</h3><p>Only the user’s own Hevy data: workouts, exercise templates, profile (read-only scopes). No training on user data. Demo athlete dataset for testing.</p></div>
+    <div class="card"><h3>Tools (agent)</h3><p><code>get_lift_status</code> · <code>get_next_moves</code> · <code>get_week_summary</code> · <code>answer_why</code>. All return JSON computed by <code>lib/analyze.js</code>.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Agent loop (one request)</h3>
+    <div class="flow">
+      <span class="step">User asks</span> →
+      <span class="step">LLM plans</span> →
+      <span class="step">tool calls → analyze.js</span> →
+      <span class="step">LLM drafts answer</span> →
+      <span class="step">number check: every kg/% must appear in tool output</span> →
+      <span class="step">plan card</span>
+    </div>
+    <p class="small" style="margin-top:8px">Guardrails: system prompt forbids medical claims and invented numbers; a post-check rejects any answer containing a figure not present in the tool JSON; the app shows the tool calls (“show your work”) under the answer.</p>
+  </div>
+  <p class="lede" style="margin-top:12px; font-size:17px"><b>Stack:</b> static JS UI + Vercel serverless Node · Hevy OAuth (signed cookie) · Gemini API key server-side only · evaluation set of 10 scripted logs (number-fidelity + plan quality).</p>
+  <div class="foot"><span>Momentum Coach · AI Build Challenge 2027 · Team Momentum</span><span>3 / 6</span></div>
+</section>
+
+<!-- 4 · 24h build -->
+<section class="slide">
+  <p class="kicker">Slide 4 · What you will build in 24 hours (the demo)</p>
+  <h2>What exists by the 24-hour deadline</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Build (24h)</h3>
+      <ul>
+        <li><code>/api/coach</code> — LLM + tools endpoint (Gemini, server-side key).</li>
+        <li>“This week’s plan” card: max 3 actions with numbers and reasons.</li>
+        <li>Chat box for follow-ups (“why?”, “only 2 days this week?”).</li>
+        <li>“Show your work”: the tool calls and JSON behind each answer.</li>
+        <li>Demo athlete + read-only Hevy connect (reuses today’s OAuth).</li>
+        <li>Eval script: 10 scripted logs → number-fidelity pass / fail.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The 2-minute demo</h3>
+      <ul>
+        <li>1. Open the demo athlete → board shows 2 stalled, 1 slipping, 3 climbing lifts.</li>
+        <li>2. Ask the coach: “What should I do about my bench?” → deload 70 kg, exact numbers, reason.</li>
+        <li>3. Follow-up “only 2 gym days this week” → plan adapts, still 3 actions max.</li>
+        <li>4. “Show your work” → the tool JSON, unchanged numbers.</li>
+        <li>5. Try a hallucination trap: “add 10 kg to my deadlift” → coach refuses against the data and explains.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Momentum Coach · AI Build Challenge 2027 · Team Momentum</span><span>4 / 6</span></div>
+</section>
+
+<!-- 5 · Impact -->
+<section class="slide">
+  <p class="kicker">Slide 5 · Impact and who would use or pay for it</p>
+  <h2>Useful on day one — <span class="big">for every lifter who already logs sets.</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Impact</h3>
+      <ul>
+        <li>Turns a stalled month into a concrete next session (deload, rep target, next weight).</li>
+        <li>Plain-language answer + the numbers behind it — an honest coach, not a hype bot.</li>
+        <li>Works with 3+ sessions: no wearable, no new hardware, no new habit.</li>
+        <li>Built for trust in a health-adjacent product: read-only, transparent, limits shown.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Who would use or pay</h3>
+      <ul>
+        <li><b>Lifters:</b> free tier — weekly plan + a few coach questions.</li>
+        <li><b>Coaches / trainers (Hevy Coach):</b> paid “coach summary” — weekly athlete briefs and alerts when a client stalls.</li>
+        <li><b>Publishers / creator apps:</b> API for the metrics layer.</li>
+        <li>Cost to serve: fractions of a cent per question (Flash-class model, tiny context).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Momentum Coach · AI Build Challenge 2027 · Team Momentum</span><span>5 / 6</span></div>
+</section>
+
+<!-- 6 · Team -->
+<section class="slide">
+  <p class="kicker">Slide 6 · Your team</p>
+  <h1 style="font-size:52px">Team Momentum</h1>
+  <div class="grid2" style="margin-top:8px">
+    <div class="card">
+      <h3>Gyubin Hwang — solo builder</h3>
+      <p>Builds small, useful web tools end to end: product, code, tests, launch. Built and shipped Momentum (the deterministic engine behind this idea) on the Hevy public API — live, tested, read-only.</p>
+      <p class="small">GitHub gyubinh001 · X @gyubin_creative</p>
+    </div>
+    <div class="card">
+      <h3>Links</h3>
+      <p><b>Live today:</b> hevy-momentum.vercel.app</p>
+      <p><b>Demo:</b> hevy-momentum.vercel.app/#demo</p>
+      <p><b>Code:</b> github.com/gyubinh001/hevy-momentum</p>
+      <p class="small">AI-assisted development was used, and disclosed.</p>
+    </div>
+  </div>
+  <p class="lede" style="margin-top:20px; font-size:20px">Momentum Coach — <b class="big">know what’s moving. Change what isn’t.</b></p>
+  <div class="foot"><span>Momentum Coach · AI Build Challenge 2027 · Team Momentum</span><span>6 / 6</span></div>
+</section>
+
+</body>
+</html>
